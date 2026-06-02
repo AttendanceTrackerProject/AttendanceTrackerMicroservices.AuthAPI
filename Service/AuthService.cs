@@ -110,8 +110,11 @@ namespace AttendanceTrackerMicroservices.AuthAPI.Service
 
             if (user == null || !isValid)
             {
+                _logger.LogInformation("User not found! {user}", user);
                 return null;
             }
+
+            _logger.LogInformation("User validated {user}", user);
 
             return user;
         }
